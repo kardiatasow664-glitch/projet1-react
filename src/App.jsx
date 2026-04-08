@@ -1,36 +1,32 @@
-import { useState } from 'react'
-import Navbar from './composant/Navbar';
-import Footer from './composant/Footer';
-import Hero from './composant/Hero';
-import Produits from './composant/Produit';
-import About from './composant/About';
-import Users from './composant/User';
+import React from "react";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
 
-const App = () => {
-  const [ouvert, setOuvert] = useState(false) 
-
-return(
-    
-<>
-  <div className='lock'>
-<Navbar setOuvert={setOuvert} ouvert={ouvert}/>
-{ouvert ?(<About/>):""}
-<Hero/>
-<Produits/>
-<Users/>
-<main>
+import Produits from "./composant/Produit";
+import PageProduit from "./Pages/PageProduit";
+import Accueil from "./Pages/Accueil";
+import Layout from "./composant/Layout";
+import Login from "./Pages/Login";
 
 
+function App() {
 
-    
-    </main>
+  const router = createBrowserRouter([
+    {
+      
+      element: <Layout />, 
+      children: [ 
+        { path: "/", element: <Accueil /> },
+        { path: "/produit", element: <PageProduit /> },
+       { path: "/login", element: <Login /> },
 
-    <Footer/>
-     </div>
-    </>
- 
+      ]
+    }
+  ]);
+
+  return (
+  <RouterProvider router={router} />
   )
 }
 
-export default App
+export default App;

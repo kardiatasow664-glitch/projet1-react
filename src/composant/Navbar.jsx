@@ -1,20 +1,25 @@
-import React from "react";
+import React from 'react'
+import { Link, NavLink } from 'react-router-dom'
 
-function Navbar({ouvert, setOuvert}) {
 
-  return (
-    <div className="navbar">
-      <h1>Logo</h1>
+function Navbar (){
 
-      <div className="lien">
-        <p>Accueil</p>
-        <p>Produits</p>
-        <p>Contact</p>
-      </div>
 
-      <button onClick={() => setOuvert(!ouvert)}>Login</button>
-    </div>
-  );
+
+return(
+<div className='navbar'>
+  <h1>logo</h1>
+   <ul className='lien'>
+    <NavLink to="/">Acceuil</NavLink>
+    <NavLink to="/produit">Produits</NavLink>
+    <NavLink to="/Login">Se connecter</NavLink>
+   </ul>
+
+</div>
+
+
+)
+
+
 }
-
-export default Navbar;
+export default Navbar

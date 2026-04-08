@@ -46,7 +46,7 @@ body{
 /*------------------hero-----------------*/
 .Hero{
   height: 80vh;
-  background: linear-gradient(to right, #688123, #00febe);
+  background: linear-gradient(to right, #12333e, #0ccd9d);
   display: flex;
   flex-direction: column;
   justify-content: center;
